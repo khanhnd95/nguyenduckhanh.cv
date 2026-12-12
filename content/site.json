@@ -4,10 +4,18 @@
   "greeting_vi": "Xin chào, tôi là",
   "greeting_en": "Hello, I'm",
   "roles": [
-    { "vi": "Graphic Designer", "en": "Graphic Designer" },
-    { "vi": "Leader Media", "en": "Media Leader" },
-    { "vi": "Video Editor", "en": "Video Editor" },
-    { "vi": "Nhiếp ảnh & Quay dựng", "en": "Photo & Video Production" }
+    {
+      "vi": "Graphic Designer",
+      "en": "Graphic Designer"
+    },
+    {
+      "vi": "Video Editor",
+      "en": "Video Editor"
+    },
+    {
+      "vi": "Cameraman",
+      "en": "Photo & Video Production"
+    }
   ],
   "status_vi": "Sẵn sàng cho cơ hội mới",
   "status_en": "Open to new opportunities",
@@ -18,21 +26,51 @@
   "location_vi": "Thượng Cát, Hà Nội",
   "location_en": "Thuong Cat, Hanoi",
   "stats": [
-    { "value": "8+", "label_vi": "Năm kinh nghiệm", "label_en": "Years of experience" },
-    { "value": "8", "label_vi": "Thương hiệu đã đồng hành", "label_en": "Brands worked with" },
-    { "value": "4", "label_vi": "Lĩnh vực chuyên sâu", "label_en": "Core industries" }
+    {
+      "value": "8+",
+      "label_vi": "Năm kinh nghiệm",
+      "label_en": "Years of experience"
+    },
+    {
+      "value": "8",
+      "label_vi": "Thương hiệu đã đồng hành",
+      "label_en": "Brands worked with"
+    },
+    {
+      "value": "4",
+      "label_vi": "Lĩnh vực chuyên sâu",
+      "label_en": "Core industries"
+    }
   ],
   "strengths": [
-    { "vi": "Làm việc độc lập hoặc teamwork hiệu quả.", "en": "Works effectively both independently and in a team." },
-    { "vi": "Sử dụng thành thạo máy ảnh, quay chụp và dựng các sự kiện.", "en": "Skilled with cameras — shooting and editing event coverage." },
-    { "vi": "Chịu được áp lực và khối lượng công việc cao.", "en": "Thrives under pressure and high workloads." }
+    {
+      "vi": "Làm việc độc lập hoặc teamwork hiệu quả.",
+      "en": "Works effectively both independently and in a team."
+    },
+    {
+      "vi": "Sử dụng thành thạo máy ảnh, quay chụp và dựng các sự kiện.",
+      "en": "Skilled with cameras — shooting and editing event coverage."
+    },
+    {
+      "vi": "Chịu được áp lực và khối lượng công việc cao.",
+      "en": "Thrives under pressure and high workloads."
+    }
   ],
-  "marquee": ["Graphic Design", "Key Visual", "Social Media", "Video Editing", "Photography", "Branding", "Print & Brochure", "AI Workflow"],
+  "marquee": [
+    "Graphic Design",
+    "Key Visual",
+    "Social Media",
+    "Video Editing",
+    "Photography",
+    "Branding",
+    "Print & Brochure",
+    "AI Workflow"
+  ],
   "cv_file": "https://drive.google.com/file/d/1vEnmNlmryutzqp7UGvAqFMWNjSj2vNw9/view",
   "email": "ads.khanhnd@gmail.com",
   "phone": "096 869 0595",
   "zalo": "0968690595",
-  "facebook": "",
+  "facebook": "https://www.facebook.com/duckhanhnguyenn",
   "seo_description_vi": "Nguyễn Đức Khanh — Graphic Designer & Leader Media với gần 8 năm kinh nghiệm trong ngành thẩm mỹ, nha khoa, bệnh viện và giáo dục.",
   "seo_description_en": "Nguyen Duc Khanh — Graphic Designer & Media Leader with nearly 8 years of experience in aesthetics, dental, healthcare and education."
 }
