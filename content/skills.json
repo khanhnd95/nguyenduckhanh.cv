@@ -1,0 +1,19 @@
+{
+  "tools": [
+    { "name": "Photoshop", "code": "Ps", "color": "#31a8ff" },
+    { "name": "Illustrator", "code": "Ai", "color": "#ff9a00" },
+    { "name": "Premiere", "code": "Pr", "color": "#9999ff" },
+    { "name": "CapCut", "code": "Cc", "color": "#ffffff" },
+    { "name": "ChatGPT", "code": "Gpt", "color": "#10a37f" },
+    { "name": "Claude", "code": "Cl", "color": "#d97757" },
+    { "name": "WordPress", "code": "Wp", "color": "#3c8dbc" }
+  ],
+  "services": [
+    { "vi": "Thiết kế ấn phẩm social & quảng cáo", "en": "Social media & ad creatives" },
+    { "vi": "Key visual sự kiện, standee, backdrop", "en": "Event key visuals, standees, backdrops" },
+    { "vi": "Brochure, tạp chí, hồ sơ năng lực", "en": "Brochures, magazines, company profiles" },
+    { "vi": "Quay, chụp & dựng video", "en": "Video shooting & editing" },
+    { "vi": "Quản lý team Media", "en": "Leading media teams" },
+    { "vi": "Ứng dụng AI vào quy trình sáng tạo", "en": "AI-powered creative workflows" }
+  ]
+}

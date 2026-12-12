@@ -1,0 +1,38 @@
+{
+  "name": "Nguyễn Đức Khanh",
+  "avatar": "/uploads/profile/avatar.jpg",
+  "greeting_vi": "Xin chào, tôi là",
+  "greeting_en": "Hello, I'm",
+  "roles": [
+    { "vi": "Graphic Designer", "en": "Graphic Designer" },
+    { "vi": "Leader Media", "en": "Media Leader" },
+    { "vi": "Video Editor", "en": "Video Editor" },
+    { "vi": "Nhiếp ảnh & Quay dựng", "en": "Photo & Video Production" }
+  ],
+  "status_vi": "Sẵn sàng cho cơ hội mới",
+  "status_en": "Open to new opportunities",
+  "intro_vi": "Gần 8 năm kinh nghiệm trong lĩnh vực Media nói chung và Graphic nói riêng, tập trung vào ngành y tế (thẩm mỹ, nha khoa, bệnh viện) và giáo dục.",
+  "intro_en": "Nearly 8 years of experience in media and graphic design, focused on healthcare (aesthetics, dental, hospitals) and education.",
+  "about_vi": "Tôi tin rằng với những kinh nghiệm mình sở hữu, tôi sẽ là một phần thiết yếu trong bộ phận marketing của doanh nghiệp — biến ý tưởng thành hình ảnh, và hình ảnh thành kết quả.",
+  "about_en": "I believe the experience I bring makes me an essential part of any marketing team — turning ideas into visuals, and visuals into results.",
+  "location_vi": "Thượng Cát, Hà Nội",
+  "location_en": "Thuong Cat, Hanoi",
+  "stats": [
+    { "value": "8+", "label_vi": "Năm kinh nghiệm", "label_en": "Years of experience" },
+    { "value": "8", "label_vi": "Thương hiệu đã đồng hành", "label_en": "Brands worked with" },
+    { "value": "4", "label_vi": "Lĩnh vực chuyên sâu", "label_en": "Core industries" }
+  ],
+  "strengths": [
+    { "vi": "Làm việc độc lập hoặc teamwork hiệu quả.", "en": "Works effectively both independently and in a team." },
+    { "vi": "Sử dụng thành thạo máy ảnh, quay chụp và dựng các sự kiện.", "en": "Skilled with cameras — shooting and editing event coverage." },
+    { "vi": "Chịu được áp lực và khối lượng công việc cao.", "en": "Thrives under pressure and high workloads." }
+  ],
+  "marquee": ["Graphic Design", "Key Visual", "Social Media", "Video Editing", "Photography", "Branding", "Print & Brochure", "AI Workflow"],
+  "cv_file": "https://drive.google.com/file/d/1vEnmNlmryutzqp7UGvAqFMWNjSj2vNw9/view",
+  "email": "ads.khanhnd@gmail.com",
+  "phone": "096 869 0595",
+  "zalo": "0968690595",
+  "facebook": "",
+  "seo_description_vi": "Nguyễn Đức Khanh — Graphic Designer & Leader Media với gần 8 năm kinh nghiệm trong ngành thẩm mỹ, nha khoa, bệnh viện và giáo dục.",
+  "seo_description_en": "Nguyen Duc Khanh — Graphic Designer & Media Leader with nearly 8 years of experience in aesthetics, dental, healthcare and education."
+}

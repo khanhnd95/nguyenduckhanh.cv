@@ -1,0 +1,190 @@
+# ==========================================================
+#  CMS cho nguyenduckhanh.cv  (Sveltia CMS)
+#  Mọi nội dung lưu trong thư mục /content, ảnh lưu trong /uploads
+# ==========================================================
+backend:
+  name: github
+  repo: khanhnd95/nguyenduckhanh.cv
+  branch: main
+  commit_messages:
+    update: "Cập nhật {{collection}} “{{slug}}”"
+    uploadMedia: "Tải lên “{{path}}”"
+    deleteMedia: "Xoá “{{path}}”"
+
+site_url: https://nguyenduckhanh.cv
+display_url: https://nguyenduckhanh.cv
+
+media_folder: uploads
+public_folder: /uploads
+
+# Ảnh được tự động chuyển sang WebP và thu nhỏ tối đa 2400px khi tải lên
+media_libraries:
+  default:
+    config:
+      max_file_size: 20000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2400
+          height: 2400
+
+collections:
+  # ---------------------------------------------------------
+  - name: portfolio
+    label: "🎨 Sản phẩm"
+    description: "Album thiết kế, video và hồ sơ năng lực."
+    files:
+      - name: albums
+        label: "Album thiết kế"
+        file: content/albums.json
+        format: json
+        fields:
+          - name: items
+            label: "Danh sách album"
+            label_singular: "album"
+            widget: list
+            collapsed: true
+            summary: "{{fields.title_vi}} ({{fields.subtitle_vi}})"
+            fields:
+              - { name: title_vi, label: "Tên album (Tiếng Việt)", widget: string }
+              - { name: title_en, label: "Tên album (English)", widget: string, required: false }
+              - { name: subtitle_vi, label: "Mô tả ngắn (Tiếng Việt)", widget: string, required: false, hint: "VD: Nha khoa · 2024 — nay" }
+              - { name: subtitle_en, label: "Mô tả ngắn (English)", widget: string, required: false }
+              - { name: cover, label: "Ảnh bìa (bỏ trống = dùng ảnh đầu tiên)", widget: image, required: false }
+              - name: images
+                label: "Ảnh trong album"
+                hint: "Bấm chọn ảnh rồi kéo thả / chọn NHIỀU ảnh một lúc (Ctrl/Cmd + A). Kéo để sắp xếp thứ tự."
+                widget: image
+                multiple: true
+                required: false
+
+      - name: videos
+        label: "Video"
+        file: content/videos.json
+        format: json
+        fields:
+          - name: items
+            label: "Danh sách video (theo thứ tự hiển thị)"
+            label_singular: "video"
+            widget: list
+            collapsed: true
+            summary: "{{fields.title_vi}}"
+            fields:
+              - { name: title_vi, label: "Tên video (Tiếng Việt)", widget: string }
+              - { name: title_en, label: "Tên video (English)", widget: string, required: false }
+              - { name: url, label: "Link video", widget: string, required: false, hint: "Dán link YouTube (kể cả video Không công khai), Vimeo hoặc Google Drive. Để trống = tạm ẩn." }
+              - { name: thumb, label: "Ảnh thumbnail riêng (không bắt buộc)", widget: image, required: false }
+
+      - name: profiles
+        label: "Hồ sơ năng lực"
+        file: content/profiles.json
+        format: json
+        fields:
+          - name: items
+            label: "Danh sách hồ sơ"
+            label_singular: "hồ sơ"
+            widget: list
+            collapsed: true
+            summary: "{{fields.title_vi}}"
+            fields:
+              - { name: title_vi, label: "Tên (Tiếng Việt)", widget: string }
+              - { name: title_en, label: "Tên (English)", widget: string, required: false }
+              - { name: tag_vi, label: "Nhãn (Tiếng Việt)", widget: string, required: false, default: "Hồ sơ năng lực" }
+              - { name: tag_en, label: "Nhãn (English)", widget: string, required: false, default: "Company profile" }
+              - { name: cover, label: "Ảnh bìa", widget: image, required: false }
+              - { name: link, label: "Link xem (Drive / PDF)", widget: string, required: false }
+
+  # ---------------------------------------------------------
+  - name: settings
+    label: "👤 Thông tin cá nhân"
+    description: "Giới thiệu, kỹ năng, kinh nghiệm, liên hệ."
+    files:
+      - name: site
+        label: "Giới thiệu & Liên hệ"
+        file: content/site.json
+        format: json
+        fields:
+          - { name: name, label: "Họ tên", widget: string }
+          - { name: avatar, label: "Ảnh chân dung", widget: image }
+          - { name: greeting_vi, label: "Lời chào (VI)", widget: string }
+          - { name: greeting_en, label: "Lời chào (EN)", widget: string }
+          - name: roles
+            label: "Chức danh (chạy luân phiên ở đầu trang)"
+            widget: list
+            summary: "{{fields.vi}}"
+            fields:
+              - { name: vi, label: "Tiếng Việt", widget: string }
+              - { name: en, label: "English", widget: string }
+          - { name: status_vi, label: "Trạng thái (VI)", widget: string, required: false }
+          - { name: status_en, label: "Trạng thái (EN)", widget: string, required: false }
+          - { name: intro_vi, label: "Giới thiệu ngắn đầu trang (VI)", widget: text }
+          - { name: intro_en, label: "Giới thiệu ngắn đầu trang (EN)", widget: text }
+          - { name: about_vi, label: "Đoạn giới thiệu lớn (VI)", widget: text, hint: "Đặt từ trong *dấu sao* để tô màu vàng." }
+          - { name: about_en, label: "Đoạn giới thiệu lớn (EN)", widget: text }
+          - { name: location_vi, label: "Nơi sống (VI)", widget: string }
+          - { name: location_en, label: "Nơi sống (EN)", widget: string }
+          - name: stats
+            label: "Con số nổi bật"
+            widget: list
+            summary: "{{fields.value}} — {{fields.label_vi}}"
+            fields:
+              - { name: value, label: "Con số", widget: string }
+              - { name: label_vi, label: "Nhãn (VI)", widget: string }
+              - { name: label_en, label: "Nhãn (EN)", widget: string }
+          - name: strengths
+            label: "Thế mạnh"
+            widget: list
+            summary: "{{fields.vi}}"
+            fields:
+              - { name: vi, label: "Tiếng Việt", widget: string }
+              - { name: en, label: "English", widget: string }
+          - { name: marquee, label: "Dải chữ chạy ngang", widget: list, hint: "Mỗi dòng một cụm từ" }
+          - { name: cv_file, label: "File CV (tải lên PDF hoặc dán link)", widget: file, required: false }
+          - { name: email, label: "Email", widget: string }
+          - { name: phone, label: "Số điện thoại", widget: string }
+          - { name: zalo, label: "Zalo (số điện thoại hoặc link)", widget: string, required: false }
+          - { name: facebook, label: "Link Facebook", widget: string, required: false, hint: "VD: https://facebook.com/ten.cua.ban — để trống sẽ ẩn" }
+          - { name: seo_description_vi, label: "Mô tả SEO (VI)", widget: text, required: false }
+          - { name: seo_description_en, label: "Mô tả SEO (EN)", widget: text, required: false }
+
+      - name: skills
+        label: "Kỹ năng & Công cụ"
+        file: content/skills.json
+        format: json
+        fields:
+          - name: tools
+            label: "Công cụ"
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: "Tên", widget: string }
+              - { name: code, label: "Ký hiệu (2–3 chữ)", widget: string }
+              - { name: color, label: "Màu", widget: color, required: false }
+          - name: services
+            label: "Dịch vụ / Năng lực"
+            widget: list
+            summary: "{{fields.vi}}"
+            fields:
+              - { name: vi, label: "Tiếng Việt", widget: string }
+              - { name: en, label: "English", widget: string }
+
+      - name: experience
+        label: "Kinh nghiệm làm việc"
+        file: content/experience.json
+        format: json
+        fields:
+          - name: items
+            label: "Các vị trí (mới nhất ở trên)"
+            label_singular: "vị trí"
+            widget: list
+            summary: "{{fields.period}} · {{fields.company_vi}}"
+            fields:
+              - { name: period, label: "Thời gian (VI)", widget: string, hint: "VD: 2024 — nay" }
+              - { name: period_en, label: "Thời gian (EN)", widget: string, required: false }
+              - { name: company_vi, label: "Công ty (VI)", widget: string }
+              - { name: company_en, label: "Công ty (EN)", widget: string, required: false }
+              - { name: role_vi, label: "Vị trí (VI)", widget: string, required: false }
+              - { name: role_en, label: "Vị trí (EN)", widget: string, required: false }
+              - { name: details_vi, label: "Chi tiết (VI)", widget: text, required: false }
+              - { name: details_en, label: "Chi tiết (EN)", widget: text, required: false }
