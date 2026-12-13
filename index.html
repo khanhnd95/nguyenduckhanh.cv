@@ -5,102 +5,106 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nguyễn Đức Khanh — Graphic Designer & Media Leader</title>
   <meta name="description" content="Nguyễn Đức Khanh — Graphic Designer & Leader Media với gần 8 năm kinh nghiệm trong ngành thẩm mỹ, nha khoa, bệnh viện và giáo dục.">
-  <meta name="theme-color" content="#060607">
+  <meta name="theme-color" content="#0b0b0a">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nguyễn Đức Khanh — Graphic Designer & Media Leader">
   <meta property="og:description" content="Portfolio & CV — Graphic Design · Key Visual · Video · Photography">
   <meta property="og:image" content="/uploads/profile/avatar.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060607'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23e3c48f'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0a'/%3E%3Crect x='10' y='10' width='44' height='44' fill='none' stroke='%23ee5a2b' stroke-width='4'/%3E%3Ctext x='50%25' y='62%25' text-anchor='middle' font-family='Arial' font-weight='900' font-size='24' fill='%23e9e5dc'%3EK%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <!-- Loader -->
   <div class="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <span class="loader__name">NGUYỄN ĐỨC KHANH</span>
-      <span class="loader__bar"><i></i></span>
-    </div>
+    <div class="loader__top mono"><span>NGUYENDUCKHANH.CV</span><span>PORTFOLIO / 2026</span></div>
+    <div class="loader__count"><span id="loadNum">000</span></div>
+    <div class="loader__bar"><i></i></div>
   </div>
 
-  <div class="bg" aria-hidden="true">
-    <div class="bg__grid"></div>
-    <div class="bg__orb bg__orb--a"></div>
-    <div class="bg__orb bg__orb--b"></div>
-    <div class="bg__spot"></div>
-    <div class="bg__noise"></div>
+  <!-- Fixed layers -->
+  <div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor__cross"></span>
+    <span class="cursor__label" id="cursorLabel"></span>
   </div>
-  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
-  <div class="progress" aria-hidden="true"></div>
 
-  <header class="nav">
-    <a href="#top" class="nav__logo" aria-label="Trang chủ">
-      <span class="nav__mark">K</span><span class="nav__logo-text">nguyenduckhanh<span class="accent">.cv</span></span>
+  <!-- HUD -->
+  <header class="hud hud--top">
+    <a href="#top" class="logo" aria-label="Trang chủ">
+      <span class="logo__box">K</span>
+      <span class="logo__text mono">NĐK<span class="dim">/26</span></span>
     </a>
-    <nav class="nav__links" aria-label="Menu">
-      <a href="#about" data-i18n="nav.about">Giới thiệu</a>
-      <a href="#experience" data-i18n="nav.experience">Kinh nghiệm</a>
-      <a href="#work" data-i18n="nav.work">Dự án</a>
-      <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
+    <nav class="menu mono" aria-label="Menu">
+      <a href="#about"><span class="menu__i">01</span><span data-i18n="nav.about">Giới thiệu</span></a>
+      <a href="#experience"><span class="menu__i">02</span><span data-i18n="nav.experience">Kinh nghiệm</span></a>
+      <a href="#work"><span class="menu__i">03</span><span data-i18n="nav.work">Dự án</span></a>
+      <a href="#contact"><span class="menu__i">04</span><span data-i18n="nav.contact">Liên hệ</span></a>
     </nav>
-    <div class="nav__right">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="vi" aria-pressed="true">VI</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-        <span class="lang__pill"></span>
+    <div class="hud__right">
+      <span class="clock mono" id="clock" aria-label="Giờ Hà Nội">HAN 00:00:00</span>
+      <div class="lang mono" role="group" aria-label="Language">
+        <button type="button" data-lang="vi" aria-pressed="true">VI</button><span class="dim">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
+  <div class="hud hud--bottom mono" aria-hidden="true">
+    <span id="coords">X 0000 · Y 0000</span>
+    <span class="hud__progress"><i id="progressBar"></i></span>
+    <span id="scrollPct">000%</span>
+  </div>
 
   <div class="mnav" aria-hidden="true">
-    <a href="#about" data-i18n="nav.about">Giới thiệu</a>
-    <a href="#experience" data-i18n="nav.experience">Kinh nghiệm</a>
-    <a href="#work" data-i18n="nav.work">Dự án</a>
-    <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
+    <a href="#about"><span class="mono">01</span><span data-i18n="nav.about">Giới thiệu</span></a>
+    <a href="#experience"><span class="mono">02</span><span data-i18n="nav.experience">Kinh nghiệm</span></a>
+    <a href="#work"><span class="mono">03</span><span data-i18n="nav.work">Dự án</span></a>
+    <a href="#contact"><span class="mono">04</span><span data-i18n="nav.contact">Liên hệ</span></a>
   </div>
 
   <main id="top">
     <!-- HERO -->
-    <section class="hero">
-      <div class="container hero__wrap">
-        <div class="hero__text">
-          <div class="chip" data-reveal><span class="chip__dot"></span><span data-bind="status"></span></div>
-          <p class="hero__hello mono" data-reveal style="--d:.05s"><span data-bind="greeting"></span></p>
-          <h1 class="hero__name" data-reveal style="--d:.1s">
-            <span class="line">Nguyễn Đức</span>
-            <span class="line shine">Khanh</span>
-          </h1>
-          <div class="hero__role" data-reveal style="--d:.2s">
-            <span class="mono hero__role-pre">&gt;_</span>
-            <span class="hero__role-text" id="roleText">Graphic Designer</span><span class="caret"></span>
-          </div>
-          <p class="hero__intro" data-reveal style="--d:.25s" data-bind="intro"></p>
-          <div class="hero__cta" data-reveal style="--d:.3s">
-            <a href="#work" class="btn btn--primary magnetic"><span data-i18n="cta.work">Xem dự án</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a href="#" class="btn btn--ghost magnetic" id="cvLink" target="_blank" rel="noopener"><span data-i18n="cta.cv">Tải CV</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
-          </div>
+    <section class="hero" id="hero">
+      <div class="wrap">
+        <div class="hero__meta mono" data-reveal>
+          <span>[ <span data-i18n="hero.tag">HỒ SƠ NĂNG LỰC</span> — 2026 ]</span>
+          <span class="hero__status"><i></i><span data-bind="status"></span></span>
+          <span class="hide-sm">21.09°N · 105.75°E</span>
         </div>
 
-        <div class="hero__visual" data-reveal style="--d:.15s">
-          <div class="portrait tilt">
-            <div class="portrait__frame">
-              <img id="avatar" src="/uploads/profile/avatar.jpg" alt="Nguyễn Đức Khanh" width="860" height="1160">
-              <div class="portrait__scan"></div>
+        <h1 class="hero__name" id="heroName" aria-label="Nguyễn Đức Khanh">
+          <span class="hero__row" data-split>Nguyễn Đức</span>
+          <span class="hero__row hero__row--b"><span data-split>Khanh</span><span class="hero__sq" aria-hidden="true"></span></span>
+        </h1>
+
+        <div class="hero__grid">
+          <div class="hero__left">
+            <div class="hero__role mono" data-reveal style="--d:.15s">
+              <span class="accent">→</span>
+              <span id="roleText">Graphic Designer</span><span class="caret"></span>
             </div>
-            <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
-            <span class="corner corner--bl"></span><span class="corner corner--br"></span>
-            <div class="badge badge--a"><span class="mono">ROLE</span><strong>Graphic Designer</strong></div>
-            <div class="badge badge--b"><span class="mono">LOC</span><strong data-bind="location"></strong></div>
+            <p class="hero__intro" data-reveal style="--d:.2s" data-bind="intro"></p>
+            <div class="hero__cta" data-reveal style="--d:.25s">
+              <a href="#work" class="btn btn--fill" data-cursor="↓"><span data-i18n="cta.work">Xem dự án</span><span class="btn__arr">↘</span></a>
+              <a href="#" class="btn" id="cvLink" target="_blank" rel="noopener" data-cursor="CV"><span data-i18n="cta.cv">Tải CV</span><span class="btn__arr">↓</span></a>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="container">
-        <div class="stats" id="stats"></div>
+          <figure class="portrait" data-reveal style="--d:.1s">
+            <canvas id="halftone" aria-hidden="true"></canvas>
+            <img id="avatar" src="/uploads/profile/avatar.jpg" alt="Nguyễn Đức Khanh" width="860" height="1160">
+            <figcaption class="portrait__cap mono">
+              <span>IMG_001.JPG</span><span data-bind="location"></span>
+            </figcaption>
+            <span class="tick tick--tl"></span><span class="tick tick--tr"></span><span class="tick tick--bl"></span><span class="tick tick--br"></span>
+          </figure>
+        </div>
+
+        <dl class="stats" id="stats"></dl>
       </div>
-      <a href="#about" class="scroll-cue" aria-label="Scroll"><span></span></a>
     </section>
 
     <!-- MARQUEE -->
@@ -108,23 +112,26 @@
 
     <!-- ABOUT -->
     <section class="section" id="about">
-      <div class="container">
-        <div class="sec-head" data-reveal>
-          <span class="sec-num mono">01</span>
-          <h2 class="sec-title" data-i18n="about.title">Giới thiệu</h2>
-        </div>
+      <div class="wrap">
+        <header class="shead" data-reveal>
+          <span class="shead__i mono">(01)</span>
+          <h2 class="shead__t" data-scramble data-i18n="about.title">Giới thiệu</h2>
+          <span class="shead__line"></span>
+        </header>
+
         <div class="about">
-          <p class="about__lead fill-text" id="aboutText"></p>
+          <p class="about__lead" id="aboutText"></p>
           <div class="about__side">
-            <h3 class="mini-title mono" data-i18n="about.strengths">// Thế mạnh</h3>
-            <ul class="strengths" id="strengths"></ul>
+            <p class="label mono" data-i18n="about.strengths">Thế mạnh</p>
+            <ol class="strengths" id="strengths"></ol>
           </div>
         </div>
 
-        <div class="sec-head sec-head--sub" data-reveal>
-          <span class="sec-num mono">02</span>
-          <h2 class="sec-title" data-i18n="skills.title">Kỹ năng &amp; Công cụ</h2>
-        </div>
+        <header class="shead shead--sub" data-reveal>
+          <span class="shead__i mono">(01.1)</span>
+          <h3 class="shead__t shead__t--sm" data-scramble data-i18n="skills.title">Kỹ năng & Công cụ</h3>
+          <span class="shead__line"></span>
+        </header>
         <div class="tools" id="tools"></div>
         <ul class="services" id="services"></ul>
       </div>
@@ -132,82 +139,101 @@
 
     <!-- EXPERIENCE -->
     <section class="section" id="experience">
-      <div class="container">
-        <div class="sec-head" data-reveal>
-          <span class="sec-num mono">03</span>
-          <h2 class="sec-title" data-i18n="exp.title">Kinh nghiệm làm việc</h2>
-        </div>
-        <div class="timeline" id="timeline">
-          <div class="timeline__line"><i></i></div>
-        </div>
+      <div class="wrap">
+        <header class="shead" data-reveal>
+          <span class="shead__i mono">(02)</span>
+          <h2 class="shead__t" data-scramble data-i18n="exp.title">Kinh nghiệm</h2>
+          <span class="shead__line"></span>
+        </header>
+        <div class="exp" id="timeline" role="list"></div>
       </div>
     </section>
 
     <!-- WORK -->
     <section class="section" id="work">
-      <div class="container">
-        <div class="sec-head sec-head--row" data-reveal>
-          <div>
-            <span class="sec-num mono">04</span>
-            <h2 class="sec-title" data-i18n="work.title">Dự án tiêu biểu</h2>
-          </div>
-          <div class="tabs" role="tablist">
-            <button role="tab" class="tab is-active" data-tab="design" aria-selected="true" data-i18n="work.design">Thiết kế</button>
-            <button role="tab" class="tab" data-tab="video" aria-selected="false" data-i18n="work.video">Video</button>
-            <button role="tab" class="tab" data-tab="profile" aria-selected="false" data-i18n="work.profile">Hồ sơ năng lực</button>
-            <span class="tabs__pill"></span>
-          </div>
+      <div class="wrap">
+        <header class="shead" data-reveal>
+          <span class="shead__i mono">(03)</span>
+          <h2 class="shead__t" data-scramble data-i18n="work.title">Dự án</h2>
+          <span class="shead__line"></span>
+        </header>
+
+        <div class="tabs mono" role="tablist" data-reveal>
+          <button role="tab" class="tab is-active" data-tab="design" aria-selected="true"><span>[01]</span> <span data-i18n="work.design">Thiết kế</span> <sup id="cntDesign"></sup></button>
+          <button role="tab" class="tab" data-tab="video" aria-selected="false"><span>[02]</span> <span data-i18n="work.video">Video</span> <sup id="cntVideo"></sup></button>
+          <button role="tab" class="tab" data-tab="profile" aria-selected="false"><span>[03]</span> <span data-i18n="work.profile">Hồ sơ năng lực</span> <sup id="cntProfile"></sup></button>
         </div>
-        <div class="panel is-active" data-panel="design"><div class="albums" id="albums"></div></div>
-        <div class="panel" data-panel="video"><div class="videos" id="videos"></div></div>
+
+        <div class="panel is-active" data-panel="design">
+          <p class="hint mono" data-i18n="work.hint">Rê chuột lên tên album để xem trước — bấm để mở không gian trưng bày.</p>
+          <ol class="index" id="albums"></ol>
+        </div>
+        <div class="panel" data-panel="video"><div class="vlist" id="videos"></div></div>
         <div class="panel" data-panel="profile"><div class="profiles" id="profiles"></div></div>
+      </div>
+      <div class="preview" id="preview" aria-hidden="true"><div class="preview__inner"><img alt=""></div><span class="preview__n mono"></span></div>
+    </section>
+
+    <!-- PLAYGROUND -->
+    <section class="play" id="play" aria-label="Playground">
+      <div class="play__text">
+        <span class="mono play__tag" data-i18n="play.tag">(04) — Playground</span>
+        <p class="play__big"><span data-i18n="play.big1">Di chuột để</span><br><span class="accent" data-i18n="play.big2">khám phá.</span></p>
+        <span class="mono play__sub" data-i18n="play.sub">Một phần nhỏ trong gần 8 năm làm hình ảnh.</span>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="section contact" id="contact">
-      <div class="container">
-        <div class="sec-head" data-reveal>
-          <span class="sec-num mono">05</span>
-          <h2 class="sec-title" data-i18n="contact.title">Liên hệ</h2>
-        </div>
-        <h3 class="contact__big" data-reveal>
-          <span data-i18n="contact.big1">Cùng nhau tạo nên</span><br>
-          <span class="shine" data-i18n="contact.big2">điều đáng nhớ.</span>
-        </h3>
-        <div class="contact__grid" id="contactGrid"></div>
+      <div class="wrap">
+        <header class="shead" data-reveal>
+          <span class="shead__i mono">(05)</span>
+          <h2 class="shead__t" data-scramble data-i18n="contact.title">Liên hệ</h2>
+          <span class="shead__line"></span>
+        </header>
+        <p class="contact__lead" data-reveal><span data-i18n="contact.big1">Cùng nhau tạo nên</span> <span class="accent" data-i18n="contact.big2">điều đáng nhớ.</span></p>
+        <button class="bigmail" id="bigMail" type="button" data-cursor="COPY"></button>
+        <div class="clist" id="contactGrid"></div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer__wrap">
+  <footer class="footer mono">
+    <div class="wrap footer__wrap">
       <span>© <span id="year"></span> Nguyễn Đức Khanh</span>
-      <span class="mono footer__mid">Designed with ✦ in Hà Nội</span>
-      <a href="#top" class="footer__top" data-i18n="footer.top">Lên đầu trang ↑</a>
+      <span class="dim" data-i18n="footer.built">Thiết kế & phát triển tại Hà Nội</span>
+      <a href="#top" data-i18n="footer.top">Lên đầu trang ↑</a>
     </div>
   </footer>
 
-  <!-- Lightbox -->
-  <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="lb__top">
-      <span class="lb__title" id="lbTitle"></span>
-      <span class="lb__count mono" id="lbCount"></span>
-      <button class="lb__close" type="button" aria-label="Close">✕</button>
+  <!-- Album space (canvas viewer) -->
+  <div class="space" id="space" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="spaceTitle">
+    <div class="space__bar mono">
+      <span class="space__title" id="spaceTitle"></span>
+      <span class="space__count dim" id="spaceCount"></span>
+      <span class="space__hint dim" data-i18n="space.hint">Kéo để khám phá · Bấm ảnh để phóng to</span>
+      <button class="space__btn" type="button" id="spaceShuffle" data-i18n="space.shuffle">Xáo trộn</button>
+      <button class="space__btn" type="button" id="spaceClose" aria-label="Close">Đóng ✕</button>
     </div>
-    <button class="lb__nav lb__nav--prev" type="button" aria-label="Previous">‹</button>
-    <div class="lb__stage"><img id="lbImg" alt=""></div>
-    <button class="lb__nav lb__nav--next" type="button" aria-label="Next">›</button>
-    <div class="lb__thumbs" id="lbThumbs"></div>
+    <div class="space__stage" id="spaceStage"><div class="space__plane" id="spacePlane"></div></div>
+    <div class="focus" id="focus" aria-hidden="true">
+      <img id="focusImg" alt="">
+      <div class="focus__bar mono">
+        <button type="button" id="focusPrev" aria-label="Previous">← <span data-i18n="space.prev">Trước</span></button>
+        <span id="focusCount">01 / 01</span>
+        <button type="button" id="focusNext" aria-label="Next"><span data-i18n="space.next">Sau</span> →</button>
+      </div>
+      <button class="space__btn focus__close" type="button" id="focusClose" data-i18n="space.back">← Quay lại</button>
+    </div>
   </div>
 
   <!-- Video modal -->
   <div class="vm" id="videoModal" role="dialog" aria-modal="true" aria-hidden="true">
-    <button class="lb__close" type="button" aria-label="Close">✕</button>
+    <button class="space__btn vm__close mono" type="button" aria-label="Close">Đóng ✕</button>
     <div class="vm__box"><div class="vm__frame" id="vmFrame"></div></div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
   <script src="/assets/js/main.js" defer></script>
 </body>
