@@ -105,6 +105,7 @@
     document.documentElement.lang = lang;
     $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); el.dataset.text = el.textContent; });
     $$("[data-bind]").forEach((el) => { el.textContent = L(s, el.dataset.bind); });
+    setHeroName(s.name);
     const desc = L(s, "seo_description"); if (desc) $('meta[name="description"]').setAttribute("content", desc);
     if (s.avatar && $("#avatar").getAttribute("src") !== s.avatar) { $("#avatar").src = s.avatar; initHalftone(); }
     const cv = $("#cvLink"); cv.hidden = !s.cv_file; if (s.cv_file) cv.href = s.cv_file;
@@ -264,6 +265,23 @@
 
   /* ---------------- Hero: chữ biến thiên theo chuột ---------------- */
   let heroChars = [];
+  // Tên lấy từ CMS (ô "Họ tên"). Dùng dấu | để tự chọn chỗ xuống dòng, VD: "KHANH|NGUYEN DUC"
+  function setHeroName(name) {
+    name = String(name || "Nguyễn Đức Khanh").trim();
+    let a, b;
+    if (name.includes("|")) [a, b] = name.split("|").map((x) => x.trim());
+    else { const w = name.split(/\s+/); a = w.length > 1 ? w[0] : ""; b = w.length > 1 ? w.slice(1).join(" ") : w[0]; }
+    const clean = name.replace(/\s*\|\s*/g, " ");
+    $("#footName").textContent = clean;
+    $("#avatar").alt = clean;
+    document.title = `${clean} — Graphic Designer & Media Leader`;
+    if ($("#heroName").dataset.name === clean) return;
+    $("#heroName").dataset.name = clean;
+    $("#heroName").setAttribute("aria-label", clean);
+    $("#nameA").textContent = a; $("#nameA").hidden = !a;
+    $("#nameB").textContent = b;
+    splitHero();
+  }
   function splitHero() {
     let i = 0;
     $$("#heroName [data-split]").forEach((el) => {
@@ -318,10 +336,15 @@
     drawCover(o, ht.img, cols, rows);
     let px; try { px = o.getImageData(0, 0, cols, rows).data; } catch { $(".portrait").classList.add("no-canvas"); return; }
     ht.dots = [];
+    // Tự cân sáng: kéo giãn độ sáng theo chính ảnh (ảnh tối hay sáng đều hiện rõ)
+    const lum = new Float32Array(cols * rows);
+    for (let i = 0; i < lum.length; i++) lum[i] = (0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2]) / 255;
+    const sorted = Float32Array.from(lum).sort();
+    const lo = sorted[Math.floor(sorted.length * 0.03)], hi = sorted[Math.floor(sorted.length * 0.985)];
+    const span = Math.max(0.08, hi - lo);
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-      const k = (y * cols + x) * 4;
-      let l = (0.299 * px[k] + 0.587 * px[k + 1] + 0.114 * px[k + 2]) / 255;
-      l = Math.pow(clamp((l - 0.08) / 0.85, 0, 1), 1.25);
+      let l = lum[y * cols + x];
+      l = Math.pow(clamp((l - lo) / span, 0, 1), 0.9);
       if (l > 0.04) ht.dots.push(x * step + step / 2, y * step + step / 2, l * step * 0.56, y / rows);
     }
   }
@@ -689,7 +712,7 @@
   async function boot() {
     $("#year").textContent = new Date().getFullYear();
     $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-    splitHero(); initNav(); initCursor(); initSpace();
+    initNav(); initCursor(); initSpace();
     pv.el = $("#preview"); pv.img = $("#preview img");
     const [_, __] = await Promise.all([loadData(), loader()]);
     renderAll(); startRoles(); initHalftone(); initTrail();

@@ -105,7 +105,7 @@ collections:
         file: content/site.json
         format: json
         fields:
-          - { name: name, label: "Họ tên", widget: string }
+          - { name: name, label: "Họ tên", widget: string, hint: "Hiện to ở đầu trang. Tự xuống dòng sau chữ đầu tiên; muốn tự chọn chỗ xuống dòng thì dùng dấu |, VD: KHANH|NGUYEN DUC" }
           - { name: avatar, label: "Ảnh chân dung", widget: image }
           - { name: greeting_vi, label: "Lời chào (VI)", widget: string }
           - { name: greeting_en, label: "Lời chào (EN)", widget: string }
