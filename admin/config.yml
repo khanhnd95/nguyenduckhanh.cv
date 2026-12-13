@@ -73,7 +73,8 @@ collections:
             fields:
               - { name: title_vi, label: "Tên video (Tiếng Việt)", widget: string }
               - { name: title_en, label: "Tên video (English)", widget: string, required: false }
-              - { name: url, label: "Link video", widget: string, required: false, hint: "Dán link YouTube (kể cả video Không công khai), Vimeo hoặc Google Drive. Để trống = tạm ẩn." }
+              - { name: file, label: "Tải video lên (.mp4, dưới 25MB)", widget: file, required: false, media_folder: "/uploads/videos", public_folder: "/uploads/videos", hint: "Video phát thẳng trên web. Nén về 720p trước để nhẹ (khuyên dưới 25MB). Nếu đã tải file thì không cần dán link bên dưới." }
+              - { name: url, label: "Hoặc dán link video", widget: string, required: false, hint: "Link .mp4 trực tiếp (phát ngay trên web), hoặc YouTube / Vimeo / Google Drive (phát trong khung trên web). Để trống cả hai = tạm ẩn." }
               - { name: thumb, label: "Ảnh thumbnail riêng (không bắt buộc)", widget: image, required: false }
 
       - name: profiles

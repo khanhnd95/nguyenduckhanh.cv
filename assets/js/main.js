@@ -183,6 +183,8 @@
 
   function parseVideo(url) {
     url = String(url || "").trim(); if (!url) return null;
+    // File video trực tiếp (.mp4/.webm/.mov) — phát ngay trên website, không qua YouTube/Drive
+    if (/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url) || url.startsWith("/uploads/")) return { file: url, thumb: "" };
     let m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
     if (m) return { embed: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1`, thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` };
     m = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/);
@@ -192,17 +194,25 @@
     return { embed: url, thumb: "" };
   }
   function renderVideos() {
-    VIDEOS = (data.videos?.items || []).map((v) => ({ ...v, _v: parseVideo(v.url) })).filter((v) => v._v);
+    VIDEOS = (data.videos?.items || []).map((v) => ({ ...v, _v: parseVideo(v.file || v.url) })).filter((v) => v._v);
     const box = $("#videos");
     if (!VIDEOS.length) { box.innerHTML = `<p class="empty">${t("work.noVideo")}</p>`; return; }
     box.innerHTML = VIDEOS.map((v, i) => `
       <button class="video" type="button" data-video="${i}" data-reveal data-cursor="${t("cur.play")}">
         <span class="video__n">(${pad(i + 1)})</span>
-        <span class="video__thumb">${(v.thumb || v._v.thumb) ? `<img src="${esc(v.thumb || v._v.thumb)}" alt="" loading="lazy">` : ""}</span>
+        <span class="video__thumb">${(v.thumb || v._v.thumb) ? `<img src="${esc(v.thumb || v._v.thumb)}" alt="" loading="lazy">` : v._v.file ? `<video src="${esc(v._v.file)}#t=0.5" muted playsinline loop preload="metadata"></video>` : ""}</span>
         <span class="video__t">${esc(L(v, "title"))}</span>
         <span class="video__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></span>
       </button>`).join("");
-    $$(".video", box).forEach((b) => b.addEventListener("click", () => openVideo(VIDEOS[+b.dataset.video]._v.embed)));
+    $$(".video", box).forEach((b) => {
+      const v = VIDEOS[+b.dataset.video]._v;
+      b.addEventListener("click", () => openVideo(v));
+      const pv = b.querySelector("video");
+      if (pv && fine) {   // rê chuột: phát thử không tiếng
+        b.addEventListener("pointerenter", () => { pv.play().catch(() => {}); });
+        b.addEventListener("pointerleave", () => { pv.pause(); });
+      }
+    });
   }
   function renderProfiles() {
     const list = (data.profiles?.items || []).filter((p) => p.link || p.cover);
@@ -641,8 +651,10 @@
   }
 
   /* ---------------- Video modal ---------------- */
-  function openVideo(src) {
-    $("#vmFrame").innerHTML = `<iframe src="${esc(src)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;
+  function openVideo(v) {
+    $("#vmFrame").innerHTML = v.file
+      ? `<video src="${esc(v.file)}" controls autoplay playsinline controlsList="nodownload"></video>`
+      : `<iframe src="${esc(v.embed)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;
     const vm = $("#videoModal"); vm.classList.add("is-open"); vm.setAttribute("aria-hidden", "false");
     document.body.classList.add("is-locked"); $(".vm__close").focus({ preventScroll: true });
   }
