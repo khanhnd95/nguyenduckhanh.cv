@@ -1,6 +1,6 @@
 {
-  "name": "Khanh Nguyen Duc",
-  "avatar": "/uploads/profile/avatar.jpg",
+  "name": "KHANH NGUYEN DUC",
+  "avatar": "/uploads/555442324_1544046876757373_3800070561013168928_n (1).webp",
   "greeting_vi": "Xin chào, tôi là",
   "greeting_en": "Hello, I'm",
   "roles": [
@@ -27,17 +27,17 @@
   "location_en": "Thuong Cat, Hanoi",
   "stats": [
     {
-      "value": "8+",
+      "value": "7+",
       "label_vi": "Năm kinh nghiệm",
       "label_en": "Years of experience"
     },
     {
-      "value": "8",
+      "value": "10+",
       "label_vi": "Thương hiệu đã đồng hành",
       "label_en": "Brands worked with"
     },
     {
-      "value": "4",
+      "value": "3",
       "label_vi": "Lĩnh vực chuyên sâu",
       "label_en": "Core industries"
     }
@@ -54,6 +54,10 @@
     {
       "vi": "Chịu được áp lực và khối lượng công việc cao.",
       "en": "Thrives under pressure and high workloads."
+    },
+    {
+      "vi": "Hỗ trợ Digital Marketing",
+      "en": "Digital marketing support"
     }
   ],
   "marquee": [
