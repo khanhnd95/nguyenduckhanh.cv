@@ -92,3 +92,32 @@ Sửa xong bấm **Lưu** (Save). Khoảng 1 phút sau tải lại website là t
 - Nút **VI / EN** trên website nhớ lựa chọn của người xem. Có thể gửi link thẳng bản tiếng Anh: `https://nguyenduckhanh.cv/?lang=en`.
 - Nút **Tải CV** hiện đang trỏ tới file CV trên Google Drive. Hãy chắc file đó đang để chế độ *Bất kỳ ai có đường liên kết*. Bạn cũng có thể tải file PDF lên trong CMS.
 - Dung lượng GitHub Pages: tối đa 1GB, đủ cho hàng nghìn ảnh đã nén. Video luôn để trên YouTube, không up lên đây.
+
+---
+
+## PHẦN E — Video tự đồng bộ từ Google Drive
+
+Web đọc trực tiếp thư mục Drive mỗi khi có người mở trang. Thêm video, đổi tên hay xoá trên Drive thì web tự cập nhật, không cần vào CMS.
+
+### E1. Tạo Google API key (làm 1 lần, miễn phí)
+1. Vào https://console.cloud.google.com → đăng nhập tài khoản Google.
+2. Trên thanh trên cùng bấm **Chọn dự án → Dự án mới** → đặt tên `portfolio` → **Tạo**.
+3. Vào https://console.cloud.google.com/apis/library/drive.googleapis.com → bấm **Bật (Enable)**.
+4. Vào **API và dịch vụ → Thông tin đăng nhập (Credentials) → + Tạo thông tin đăng nhập → Khoá API**. Sao chép mã khoá.
+5. Bấm **Chỉnh sửa khoá API** để khoá lại cho an toàn:
+   - *Hạn chế ứng dụng*: chọn **Trang web (HTTP referrer)** → thêm `nguyenduckhanh.cv/*` và `*.nguyenduckhanh.cv/*`.
+   - *Hạn chế API*: chọn **Google Drive API**.
+   - **Lưu**.
+
+### E2. Điền vào CMS
+Vào `/admin` → **Sản phẩm → Video**:
+- **Link thư mục Google Drive**: dán link thư mục VIDEO.
+- **Google API key**: dán mã khoá vừa tạo.
+- **Thứ tự hiển thị**: mới tải lên trước, cũ trước, hoặc theo tên.
+- Bấm **Lưu**.
+
+### E3. Lưu ý
+- Thư mục phải để chế độ **"Bất kỳ ai có đường liên kết" → Người xem**. Video tải vào thư mục sẽ tự theo quyền này.
+- **Tên hiển thị** là tên file, bỏ đuôi `.mp4`. Đổi tên file trên Drive thì tên trên web đổi theo.
+- **Thumbnail riêng**: bỏ một ảnh **trùng tên** với video vào cùng thư mục. Ví dụ `YEP 2025.jpg` dùng cho `YEP 2025.mp4`. Ảnh này không hiện thành mục riêng trên web. Cách khác: gán ảnh ở mục *Ảnh thumbnail cho video Drive* trong CMS.
+- Video vừa tải lên Drive cần vài phút để Drive xử lý xong mới phát được.

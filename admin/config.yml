@@ -64,8 +64,37 @@ collections:
         file: content/videos.json
         format: json
         fields:
+          - name: drive_folder
+            label: "📁 Link thư mục Google Drive chứa video"
+            widget: string
+            required: false
+            hint: "Dán link thư mục (đã chia sẻ 'Bất kỳ ai có đường liên kết'). Video trong thư mục tự hiện lên web, tên video = tên file. Thêm / đổi tên trên Drive là web tự cập nhật."
+          - name: drive_api_key
+            label: "🔑 Google API key (đọc Drive)"
+            widget: string
+            required: false
+            hint: "Mã khoá API để web đọc được danh sách video. Xem hướng dẫn tạo trong HUONG-DAN.md."
+          - name: drive_sort
+            label: "Thứ tự hiển thị video Drive"
+            widget: select
+            default: "new"
+            options:
+              - { label: "Mới tải lên trước", value: "new" }
+              - { label: "Cũ trước", value: "old" }
+              - { label: "Theo tên A → Z", value: "name" }
+          - name: thumbs
+            label: "🖼 Ảnh thumbnail cho video Drive"
+            label_singular: "thumbnail"
+            widget: list
+            collapsed: true
+            required: false
+            summary: "{{fields.name}}"
+            hint: "Cách nhanh hơn: bỏ 1 ảnh TRÙNG TÊN với video vào cùng thư mục Drive (VD: 'YEP 2025.jpg' cho 'YEP 2025.mp4'), web tự lấy làm thumbnail. Hoặc gán ở đây."
+            fields:
+              - { name: name, label: "Tên file video trên Drive", widget: string, hint: "VD: YEP 2025 (có hay không có .mp4 đều được)" }
+              - { name: thumb, label: "Ảnh thumbnail", widget: image }
           - name: items
-            label: "Danh sách video (theo thứ tự hiển thị)"
+            label: "Video thủ công (chỉ dùng khi chưa cài thư mục Drive)"
             label_singular: "video"
             widget: list
             collapsed: true

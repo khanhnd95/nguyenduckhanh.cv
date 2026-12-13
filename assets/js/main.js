@@ -21,7 +21,7 @@
       "about.title": "Giới thiệu", "about.strengths": "Thế mạnh", "skills.title": "Kỹ năng & Công cụ",
       "exp.title": "Kinh nghiệm", "exp.live": "Hiện tại",
       "work.title": "Dự án", "work.design": "Thiết kế", "work.video": "Video", "work.profile": "Hồ sơ năng lực",
-      "work.hint": "Rê chuột lên tên album để xem trước — bấm để mở không gian trưng bày.",
+      "work.hint": "Bấm vào album để mở không gian trưng bày — kéo để khám phá, bấm ảnh để phóng to.", "work.more": "Xem thêm", "work.less": "Thu gọn", "work.loadingVideo": "Đang tải video từ Drive…",
       "work.images": "ảnh", "work.noVideo": "Video đang được cập nhật — quay lại sau nhé.",
       "work.noAlbum": "Album đang được cập nhật.", "work.noProfile": "Hồ sơ đang được cập nhật.",
       "play.tag": "(04) — Playground", "play.big1": "Di chuột để", "play.big2": "khám phá.",
@@ -41,7 +41,7 @@
       "about.title": "About", "about.strengths": "Strengths", "skills.title": "Skills & Tools",
       "exp.title": "Experience", "exp.live": "Now",
       "work.title": "Work", "work.design": "Design", "work.video": "Video", "work.profile": "Company profiles",
-      "work.hint": "Hover an album name to preview — click to enter the showcase space.",
+      "work.hint": "Click an album to enter the showcase space — drag to explore, click an image to zoom.", "work.more": "Show more", "work.less": "Show less", "work.loadingVideo": "Loading videos from Drive…",
       "work.images": "images", "work.noVideo": "Videos are on the way — check back soon.",
       "work.noAlbum": "Albums coming soon.", "work.noProfile": "Profiles coming soon.",
       "play.tag": "(04) — Playground", "play.big1": "Move to", "play.big2": "explore.",
@@ -139,10 +139,13 @@
     }).join("");
 
     renderAlbums(); renderVideos(); renderProfiles(); renderContact();
+    updateCounts();
+    observe();
+  }
+  function updateCounts() {
     $("#cntDesign").textContent = ALBUMS.length ? pad(ALBUMS.length) : "";
     $("#cntVideo").textContent = VIDEOS.length ? pad(VIDEOS.length) : "";
     $("#cntProfile").textContent = (data.profiles?.items || []).length ? pad(data.profiles.items.length) : "";
-    observe();
   }
 
   function renderFill(el, text) {
@@ -163,21 +166,30 @@
     const box = $("#albums");
     if (!ALBUMS.length) { box.innerHTML = `<li class="empty">${t("work.noAlbum")}</li>`; return; }
     box.innerHTML = ALBUMS.map((a, i) => `
-      <li data-reveal style="--d:${i * 0.06}s">
-        <button class="album" type="button" data-album="${i}">
-          <span class="album__n">(${pad(i + 1)})</span>
-          <span><span class="album__t">${esc(L(a, "title"))}</span>${L(a, "subtitle") ? `<span class="album__s">${esc(L(a, "subtitle"))}</span>` : ""}</span>
-          <span class="album__c">${pad(a._imgs.length)} ${t("work.images")}</span>
-          <span class="album__go" aria-hidden="true">→</span>
-          <span class="album__thumb">${a._imgs.slice(0, 6).map((src) => `<img src="${esc(src)}" alt="" loading="lazy">`).join("")}</span>
+      <li data-reveal style="--d:${(i % 3) * 0.08}s">
+        <button class="acard" type="button" data-album="${i}" data-cursor="${t("cur.open")}">
+          <span class="acard__media">
+            <img src="${esc(a.cover || a._imgs[0])}" alt="${esc(L(a, "title"))}" loading="lazy">
+            <span class="acard__scan" aria-hidden="true"></span>
+            <span class="acard__tag mono">${pad(a._imgs.length)} ${t("work.images")}</span>
+            <span class="acard__go" aria-hidden="true">↗</span>
+          </span>
+          <span class="acard__meta mono"><span>(${pad(i + 1)})</span><span>${esc(L(a, "subtitle"))}</span></span>
+          <span class="acard__t">${esc(L(a, "title"))}</span>
         </button>
       </li>`).join("");
-    $$(".album", box).forEach((b) => {
+    $$(".acard", box).forEach((b) => {
       const a = ALBUMS[+b.dataset.album];
       b.addEventListener("click", () => openSpace(a));
-      b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") previewStart(a, +b.dataset.album); });
-      b.addEventListener("pointerleave", previewStop);
-      b.dataset.cursor = t("cur.open");
+      if (fine && !reduced) {   // nghiêng nhẹ theo chuột
+        const m = b.querySelector(".acard__media");
+        b.addEventListener("pointermove", (e) => {
+          const r = m.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+          m.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+          m.style.setProperty("--mx", `${(x + 0.5) * 100}%`); m.style.setProperty("--my", `${(y + 0.5) * 100}%`);
+        });
+        b.addEventListener("pointerleave", () => { m.style.transform = ""; });
+      }
     });
   }
 
@@ -193,25 +205,87 @@
     if (m) return { embed: `https://player.vimeo.com/video/${m[1]}?autoplay=1`, thumb: "" };
     return { embed: url, thumb: "" };
   }
+  // ----- Video từ thư mục Google Drive (tự cập nhật khi thêm / đổi tên trên Drive) -----
+  const driveFolderId = (v) => { v = String(v || "").trim(); const m = v.match(/folders\/([\w-]+)/) || v.match(/[?&]id=([\w-]+)/); return m ? m[1] : (/^[\w-]{15,}$/.test(v) ? v : ""); };
+  const fmtDur = (ms) => { if (!ms) return ""; const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  async function loadDriveVideos() {
+    const cfg = data.videos || {}, id = driveFolderId(cfg.drive_folder), key = String(cfg.drive_api_key || "").trim();
+    if (!id || !key) return null;
+    const order = { new: "createdTime desc", old: "createdTime", name: "name_natural" }[cfg.drive_sort] || "createdTime desc";
+    const q = `'${id}' in parents and trashed = false and (mimeType contains 'video/' or mimeType contains 'image/')`;
+    const fields = "nextPageToken,files(id,name,mimeType,thumbnailLink,videoMediaMetadata(width,height,durationMillis))";
+    let files = [], token = "";
+    try {
+      do {
+        const u = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=${encodeURIComponent(fields)}&orderBy=${encodeURIComponent(order)}&pageSize=200&supportsAllDrives=true&includeItemsFromAllDrives=true&key=${encodeURIComponent(key)}${token ? `&pageToken=${token}` : ""}`;
+        const r = await fetch(u); if (!r.ok) { console.warn("Drive API", r.status, await r.text()); return null; }
+        const j = await r.json(); files = files.concat(j.files || []); token = j.nextPageToken || "";
+      } while (token && files.length < 1000);
+    } catch (e) { console.warn("Drive API", e); return null; }
+    // Thumbnail riêng: (1) ảnh trùng tên trong cùng thư mục Drive, (2) ảnh gán trong CMS
+    const base = (n) => String(n || "").replace(/\.[a-z0-9]{2,5}$/i, "").trim();
+    const norm = (n) => base(n).normalize("NFC").toLowerCase().replace(/\s+/g, " ");
+    const imgByName = {};
+    files.filter((f) => f.mimeType.startsWith("image/")).forEach((f) => { imgByName[norm(f.name)] = `https://lh3.googleusercontent.com/d/${f.id}=w1000`; });
+    const cmsThumb = {};
+    (cfg.thumbs || []).forEach((x) => { if (x && x.name && x.thumb) cmsThumb[norm(x.name)] = x.thumb; });
+    return files.filter((f) => f.mimeType.startsWith("video/")).map((f) => {
+      const md = f.videoMediaMetadata || {}, name = base(f.name).replace(/_+/g, " ").trim(), k = norm(f.name);
+      const auto = `https://drive.google.com/thumbnail?id=${f.id}&sz=w800`;
+      return {
+        title_vi: name, title_en: name, dur: fmtDur(+md.durationMillis),
+        vertical: md.height && md.width ? +md.height > +md.width : false,
+        custom: !!(cmsThumb[k] || imgByName[k]),
+        _v: {
+          embed: `https://drive.google.com/file/d/${f.id}/preview`,
+          thumb: cmsThumb[k] || imgByName[k] || (f.thumbnailLink ? f.thumbnailLink.replace(/=s\d+$/, "=w800") : auto),
+          thumb2: auto,
+        },
+      };
+    });
+  }
+  const VSTEP = 9;
+  let vShown = VSTEP;
   function renderVideos() {
-    VIDEOS = (data.videos?.items || []).map((v) => ({ ...v, _v: parseVideo(v.file || v.url) })).filter((v) => v._v);
     const box = $("#videos");
-    if (!VIDEOS.length) { box.innerHTML = `<p class="empty">${t("work.noVideo")}</p>`; return; }
-    box.innerHTML = VIDEOS.map((v, i) => `
-      <button class="video" type="button" data-video="${i}" data-reveal data-cursor="${t("cur.play")}">
-        <span class="video__n">(${pad(i + 1)})</span>
-        <span class="video__thumb">${(v.thumb || v._v.thumb) ? `<img src="${esc(v.thumb || v._v.thumb)}" alt="" loading="lazy">` : v._v.file ? `<video src="${esc(v._v.file)}#t=0.5" muted playsinline loop preload="metadata"></video>` : ""}</span>
-        <span class="video__t">${esc(L(v, "title"))}</span>
-        <span class="video__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></span>
-      </button>`).join("");
-    $$(".video", box).forEach((b) => {
-      const v = VIDEOS[+b.dataset.video]._v;
-      b.addEventListener("click", () => openVideo(v));
+    if (!VIDEOS.length) { box.innerHTML = `<p class="empty">${t(videosLoading ? "work.loadingVideo" : "work.noVideo")}</p>`; return; }
+    const list = VIDEOS.slice(0, vShown);
+    box.innerHTML = `<div class="vgrid">${list.map((v, i) => {
+      const th = v.thumb || v._v.thumb;
+      return `
+      <button class="vcard${v.custom ? " is-custom" : ""}" type="button" data-video="${i}" data-reveal style="--d:${(i % 3) * 0.06}s" data-cursor="${t("cur.play")}">
+        <span class="vcard__media">
+          ${th ? `<img src="${esc(th)}" alt="" loading="lazy"${v._v.thumb2 ? ` data-fallback="${esc(v._v.thumb2)}"` : ""}>` : v._v.file ? `<video src="${esc(v._v.file)}#t=0.5" muted playsinline loop preload="metadata"></video>` : ""}
+          <span class="vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
+          ${v.dur ? `<span class="vcard__dur mono">${v.dur}</span>` : ""}
+        </span>
+        <span class="vcard__meta mono"><span>(${pad(i + 1)})</span>${v.vertical ? "<span>9:16</span>" : ""}</span>
+        <span class="vcard__t">${esc(L(v, "title"))}</span>
+      </button>`; }).join("")}</div>
+      ${VIDEOS.length > VSTEP ? `<div class="vmore"><button class="btn vmore__btn" type="button"><span>${vShown < VIDEOS.length ? `${t("work.more")} (${VIDEOS.length - vShown})` : t("work.less")}</span></button></div>` : ""}`;
+    $$("img[data-fallback]", box).forEach((im) => im.addEventListener("error", () => { if (im.src !== im.dataset.fallback) im.src = im.dataset.fallback; else im.remove(); }, { once: false }));
+    $$(".vcard", box).forEach((b) => {
+      const v = VIDEOS[+b.dataset.video];
+      b.addEventListener("click", () => openVideo(v._v, v.vertical));
       const pv = b.querySelector("video");
-      if (pv && fine) {   // rê chuột: phát thử không tiếng
-        b.addEventListener("pointerenter", () => { pv.play().catch(() => {}); });
-        b.addEventListener("pointerleave", () => { pv.pause(); });
-      }
+      if (pv && fine) { b.addEventListener("pointerenter", () => pv.play().catch(() => {})); b.addEventListener("pointerleave", () => pv.pause()); }
+    });
+    $(".vmore__btn", box)?.addEventListener("click", () => {
+      vShown = vShown < VIDEOS.length ? vShown + VSTEP : VSTEP;
+      renderVideos(); observe();
+      if (vShown === VSTEP) $("#work").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+  let videosLoading = false;
+  async function initVideos() {
+    const manual = () => (data.videos?.items || []).map((v) => ({ ...v, _v: parseVideo(v.file || v.url) })).filter((v) => v._v);
+    const cfg = data.videos || {};
+    videosLoading = !!(driveFolderId(cfg.drive_folder) && cfg.drive_api_key);
+    if (!videosLoading) { VIDEOS = manual(); return; }
+    loadDriveVideos().then((drive) => {
+      videosLoading = false;
+      VIDEOS = drive || manual();
+      renderVideos(); observe(); updateCounts();
     });
   }
   function renderProfiles() {
@@ -651,10 +725,11 @@
   }
 
   /* ---------------- Video modal ---------------- */
-  function openVideo(v) {
+  function openVideo(v, vertical) {
+    $("#videoModal").classList.toggle("is-vertical", !!vertical);
     $("#vmFrame").innerHTML = v.file
       ? `<video src="${esc(v.file)}" controls autoplay playsinline controlsList="nodownload"></video>`
-      : `<iframe src="${esc(v.embed)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;
+      : `<iframe src="${esc(v.embed)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>${/drive\.google\.com/.test(v.embed) ? `<span class="vm__shield" aria-hidden="true"></span>` : ""}`;
     const vm = $("#videoModal"); vm.classList.add("is-open"); vm.setAttribute("aria-hidden", "false");
     document.body.classList.add("is-locked"); $(".vm__close").focus({ preventScroll: true });
   }
@@ -727,7 +802,7 @@
     initNav(); initCursor(); initSpace();
     pv.el = $("#preview"); pv.img = $("#preview img");
     const [_, __] = await Promise.all([loadData(), loader()]);
-    renderAll(); startRoles(); initHalftone(); initTrail();
+    initVideos(); renderAll(); startRoles(); initHalftone(); initTrail();
     clock(); setInterval(clock, 1000);
     addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
     addEventListener("resize", () => { buildDots(); htKick(); });
