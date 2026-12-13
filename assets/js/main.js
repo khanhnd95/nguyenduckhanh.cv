@@ -178,6 +178,11 @@
           <span class="acard__t">${esc(L(a, "title"))}</span>
         </button>
       </li>`).join("");
+    // Xếp gạch: mỗi ô cao đúng theo tỷ lệ ảnh bìa, tự lấp khoảng trống
+    const masonry = () => $$("li", box).forEach((li) => { li.style.gridRowEnd = `span ${Math.ceil(li.firstElementChild.getBoundingClientRect().height / 4) + 12}`; });
+    $$("img", box).forEach((im) => { if (im.complete) masonry(); else im.addEventListener("load", masonry); });
+    masonry();
+    if (!box._ro && "ResizeObserver" in window) { box._ro = new ResizeObserver(() => masonry()); box._ro.observe(box); }
     $$(".acard", box).forEach((b) => {
       const a = ALBUMS[+b.dataset.album];
       b.addEventListener("click", () => openSpace(a));
